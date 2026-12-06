@@ -1,15 +1,15 @@
-version: 0.0.6
+version: 0.0.7
 type: plugin
 author: acedatacloud
 name: grok
 label:
-  en_US: Grok
-  zh_Hans: Grok
+  en_US: Grok Video
+  zh_Hans: Grok Video
   ja_JP: Grok Video
   pt_BR: Grok Video
 description:
-  en_US: Use Grok video and chat APIs through Ace Data Cloud.
-  zh_Hans: 通过 Ace Data Cloud 使用 Grok 视频与对话 API。
+  en_US: Generate Grok videos and retrieve video tasks through Ace Data Cloud.
+  zh_Hans: 通过 Ace Data Cloud 生成 Grok 视频并查询视频任务。
 icon: icon.png
 icon_dark: icon.png
 tags:
