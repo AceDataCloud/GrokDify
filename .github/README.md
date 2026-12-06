@@ -1,14 +1,16 @@
 <!-- Generated from README.md by AceDataCloud/Index plans/plugin-readme-audit/render_channel_readmes.py. -->
 
-# Grok for Dify: step-by-step guide
+# Grok Video for Dify: step-by-step guide
+
+> **Version note:** This guide uses the current source package's display name. Older Marketplace versions and historical screenshots may show an earlier name. Check the publisher `acedatacloud` when installing.
 
 Generate a short video and retrieve its completed file. This guide takes you from your first API key to the result in a Dify Workflow. Screenshots use Dify CE 1.17.1 in English; later versions may move the same controls.
 
-[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=grokdify_readme_pricing)
+[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
 ## 1. Install the correct plugin
 
-Open [Grok by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/grok) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Grok**. Its card should say **From Marketplace**.
+Open [Grok Video by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/grok) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Grok Video**. Its card should say **From Marketplace**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
 
@@ -16,7 +18,7 @@ If your Dify server cannot open Marketplace, ask its administrator to enable out
 
 ## 2. Get an API key with the correct access
 
-1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=grokdify_readme_api_key).
+1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
 2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **Grok** access and current pricing/balance before generating.
 3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
@@ -30,12 +32,18 @@ Copy only the token string. Do not add `Bearer `, quotation marks, or the screen
 
 ## 3. Authorize Grok in Dify
 
-1. Open **Integrations → Tools → Tool Plugin → Grok**.
+1. Open **Integrations → Tools → Tool Plugin → Grok Video**.
 2. Click **API Key Authorization Configuration**. If an authorization already exists, click **1 Authorization** first, then the configuration button.
 3. Enter an **Authorization Name**, such as `Ace Data Cloud`, and paste the copied token into **Ace Data Cloud Bearer Token**.
 4. Choose who may use the credential and click **Save**. Never put a key in a prompt or workflow export.
 
 ![Dify tool authorization dialog](https://raw.githubusercontent.com/AceDataCloud/GrokDify/468ddfea0493e7d7c69b62ca58e1681e810d04af/_assets/tutorial/02-authorize.png)
+
+## Move chat workflows to the Ace Data Cloud model provider
+
+New chat workflows should add a native **LLM** node and use [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud). Choose the exact Grok model ID. The current Marketplace provider has a limited preset list; use the existing workflow until the required model is available and verified in your workspace.
+
+Keep existing `grok_chat_completions` nodes in place during the transition. The native node returns text or structured output instead of the legacy tool's full `result` and `data` objects. In a copy of the workflow, map downstream text or JSON fields to the LLM node's output. If the flow reads response metadata, uses `response_format`, or relies on explicit tool selection, validate an equivalent workflow before replacing the old node. Video creation and task retrieval continue under the existing tool IDs.
 
 ## 4. Build your first Workflow
 

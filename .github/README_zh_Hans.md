@@ -1,14 +1,16 @@
 <!-- Generated from readme/README_zh_Hans.md by AceDataCloud/Index plans/plugin-readme-audit/render_channel_readmes.py. -->
 
-# Grok Dify 插件：手把手教程
+# Grok Video Dify 插件：手把手教程
+
+> **版本提示：**以下是当前源码包的显示名。已发布的旧市场版及历史截图可能仍显示旧名称；安装时请核对作者 `acedatacloud`。
 
 生成一段短视频并取得完成后的文件。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。截图来自 Dify CE 1.17.1 英文界面；新版本可能调整菜单位置。
 
-[English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=grokdify_readme_pricing)
+[English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
 ## 1. 安装正确的插件
 
-打开 [Grok 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/grok)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Grok**，卡片应显示 **From Marketplace**。
+打开 [Grok Video 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/grok)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Grok Video**，卡片应显示 **From Marketplace**。
 
 如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
 
@@ -16,7 +18,7 @@
 
 ## 2. 获取能调用该服务的 API Key
 
-1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=grokdify_readme_api_key)。
+1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)。
 2. 找到 **通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。本教程需要核对 **Grok** 的调用权限、余额和当前价格。
 3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。然后点击图中 **①复制** 使用当前 Key；要给 Dify 单独创建一个 Key，点击 **②管理密钥**，再点右上角 **创建**。
 
@@ -30,12 +32,18 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 ## 3. 在 Dify 中保存凭据
 
-1. 进入 **Integrations → Tools → Tool Plugin → Grok**。
+1. 进入 **Integrations → Tools → Tool Plugin → Grok Video**。
 2. 点击 **API Key Authorization Configuration（API Key 授权配置）**。如果已有凭据，先点 **1 Authorization**，再进入配置。
 3. **Authorization Name（授权名称）**填写 `Ace Data Cloud`；**Ace Data Cloud Bearer Token** 填刚复制的 Key。
 4. 选择谁可以使用该凭据，点 **Save（保存）**。不要把 Key 放进提示词或导出的工作流。
 
 ![Dify工具授权窗口](https://raw.githubusercontent.com/AceDataCloud/GrokDify/468ddfea0493e7d7c69b62ca58e1681e810d04af/_assets/tutorial/02-authorize.png)
+
+## 将聊天工作流迁移到 Ace Data Cloud 模型供应商
+
+新聊天工作流请添加原生 **LLM** 节点，选择 [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) 和实际需要的 Grok 模型 ID。当前市场版的预设范围有限。所需模型在工作区可选并通过验证前，沿用现有工作流。
+
+过渡期间保留已有的 `grok_chat_completions` 节点。LLM 节点输出文本或结构化结果，旧工具还返回完整的 `result` 和 `data`。请先复制工作流，将下游文本或 JSON 字段绑定到 LLM 结果。若原工作流读取响应元数据、传递 `response_format` 或指定调用某个工具，先验证可用的替代行为再切换。视频生成和任务查询继续使用现有工具 ID。
 
 ## 4. 创建最小工作流并填参数
 
