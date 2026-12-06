@@ -2,27 +2,27 @@
 
 # Grok Video Dify 插件
 
-生成一段短视频并取得完成后的文件。
+用文字或参考图生成 Grok 视频，再查询完成的视频。
 
-[English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+[English](README.md) · [服务和价格](https://platform.acedata.cloud/services/cbfe0ade-0b4e-4c42-83f4-3e2d5b429545?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/GrokDify/main/docs/quickstart.dify.yml)
 
 ## 1. 安装插件
 
-在 Dify Marketplace 打开 [Grok Video](https://marketplace.dify.ai/plugin/acedatacloud/grok)，点击 **Install（安装）**并选择工作区。在 Dify 中打开 **Integrations → Tools → Tool Plugin → Grok Video**。
+在 Dify Marketplace 安装 [Grok Video](https://marketplace.dify.ai/plugin/acedatacloud/grok)。若工作区允许本地安装，也可从 [GitHub Releases](https://github.com/AceDataCloud/GrokDify/releases/latest) 下载 `.difypkg`，选择 **Plugins → Install Plugins → Local Package** 安装。 在 Marketplace 选择发布者 `acedatacloud`、插件 ID `grok`。
 
-如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
+插件需要能通过 HTTPS 访问 `api.acedata.cloud`。
 
 ![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/GrokDify/468ddfea0493e7d7c69b62ca58e1681e810d04af/_assets/tutorial/01-installed.png)
 
 ## 2. 获取能调用该服务的 API Key
 
 1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)。
-2. 找到 **通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。本教程需要核对 **Grok** 的调用权限、余额和当前价格。
+2. 找到 **通用应用**。若没有这个卡片，点击 **初始化通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。首次运行前，检查 **Grok** 的调用权限、余额和当前价格。
 3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。然后点击图中 **①复制** 使用当前 Key；要给 Dify 单独创建一个 Key，点击 **②管理密钥**，再点右上角 **创建**。
 
 ![复制已有Key或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/GrokDify/468ddfea0493e7d7c69b62ca58e1681e810d04af/_assets/tutorial/get-api-key-en.png)
 
-4. 为单独创建的 Key 填名称，例如 `Dify tutorial`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/grok/tasks`, `/grok/videos`。
+4. 为单独创建的 Key 填名称，例如 `Dify`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/grok/tasks`, `/grok/videos`。
 
 ![创建独立的Dify凭据](https://raw.githubusercontent.com/AceDataCloud/GrokDify/468ddfea0493e7d7c69b62ca58e1681e810d04af/_assets/tutorial/create-api-key-en.png)
 
@@ -114,7 +114,7 @@ A teal cube slowly rotates on a cream tabletop, studio lighting, no text.
 | 现象 | 处理方法 |
 |---|---|
 | 授权失败、401/403 | 重新复制完整 API Token，去掉 `Bearer `；检查服务权限、余额、过期时间和允许的 API。 |
-| 参数错误、400 | 核对示例中的模型、操作、分辨率和 JSON 格式，不要混用不同操作的字段。 |
+| 参数错误、400 | 按视频示例选择模型、时长和分辨率。使用参考图片时，提供可访问的 URL。 |
 | `pending` / 媒体列表为空 | 继续查原任务 ID，不重新生成。 |
 | 429 限流 | 稍后再试并降低并发；不要打开付费生成的自动重试。 |
 | 超时、5xx、任务失败 | 先看原任务与请求历史，再决定是否重提；联系支持只提供 task_id/trace_id，不提供 Key。 |
