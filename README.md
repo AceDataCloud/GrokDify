@@ -6,7 +6,13 @@ Generate Grok videos from text or a reference image, then retrieve the finished 
 
 ## 1. Install
 
-Install [Grok Video](https://marketplace.dify.ai/plugin/acedatacloud/grok) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/GrokDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages. In the Marketplace version, search for publisher `acedatacloud` and plugin ID `grok`.
+### Install from Dify Marketplace
+
+Open [Grok Video](https://marketplace.dify.ai/plugin/acedatacloud/grok) in Dify Marketplace, select **Install**, and choose your workspace. In the plugin list, look for publisher `acedatacloud` and plugin ID `grok`.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/GrokDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file.
 
 The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
