@@ -45,7 +45,7 @@ Copy only the token string. Do not add `Bearer `, quotation marks, or the screen
 
 ## Move chat workflows to the Ace Data Cloud model provider
 
-New chat workflows should add a native **LLM** node and use [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud). Choose the exact Grok model ID. The current Marketplace provider has a limited preset list; use the existing workflow until the required model is available and verified in your workspace.
+For a new chat workflow, add a native **LLM** node and select the Ace Data Cloud model provider. Its Marketplace release includes the legacy chat tool’s four models (`grok-3`, `grok-4`, `grok-4.5` and `grok-4.7`). Choose the model used by your workflow. [Ace Data Cloud model provider](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)
 
 Keep existing `grok_chat_completions` nodes in place during the transition. The native node returns text or structured output instead of the legacy tool's full `result` and `data` objects. In a copy of the workflow, map downstream text or JSON fields to the LLM node's output. If the flow reads response metadata, uses `response_format`, or relies on explicit tool selection, validate an equivalent workflow before replacing the old node. Video creation and task retrieval continue under the existing tool IDs.
 
