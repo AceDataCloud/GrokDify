@@ -21,12 +21,9 @@ parameters:
     en_US: Prompt
     zh_Hans: 提示词
   human_description:
-    en_US: Text description. Required for text-to-video; optional when an image_url
-      is provided.
-    zh_Hans: 描述所要生成视频内容的文本提示词。使用 `grok-imagine-video-1.5-fast` 进行文本生成视频时必填；提供 `image_url`
-      时可选。
-  llm_description: Text description. Required for text-to-video; optional when an
-    image_url is provided.
+    en_US: Describe the video to generate. A text prompt is required for text-to-video and optional with an input image.
+    zh_Hans: 描述要生成的视频。文生视频需要提示词，提供输入图像时提示词可选。
+  llm_description: Provide a prompt for text-to-video. It is optional with an input image.
 - name: model
   type: select
   required: false
@@ -37,8 +34,7 @@ parameters:
   human_description:
     en_US: Select a model currently supported by this API. Availability and pricing
       depend on the chosen model.
-    zh_Hans: 用于生成视频的模型。`grok-imagine-video-1.5-fast` 支持文本生成视频和图像生成视频，时长最长 30 秒；`grok-imagine-video-1.5`
-      仅支持图像生成视频，必须提供 `image_url`，时长最长 15 秒。
+    zh_Hans: 默认模型 `grok-imagine-video-1.5-fast:reverse` 支持文生视频和图生视频。`grok-imagine-video-1.5:official` 需要输入图像。
   llm_description: Select a model currently supported by this API. Availability and
     pricing depend on the chosen model.
   default: grok-imagine-video-1.5-fast:reverse
@@ -71,9 +67,9 @@ parameters:
     en_US: Image URL
     zh_Hans: 图片链接
   human_description:
-    en_US: Input image to animate (image-to-video). Required for grok-imagine-video-1.5-preview.
-    zh_Hans: 用于图像生成视频的输入图像 URL。当 `model` 为 `grok-imagine-video-1.5` 时必填。
-  llm_description: Input image to animate (image-to-video). Required for grok-imagine-video-1.5-preview.
+    en_US: URL of the image to animate. Required for grok-imagine-video-1.5:official.
+    zh_Hans: 要生成视频的输入图像 URL。选择 `grok-imagine-video-1.5:official` 时必填。
+  llm_description: URL of the image to animate. Required for grok-imagine-video-1.5:official.
 - name: reference_image_urls
   type: string
   required: false
@@ -163,12 +159,9 @@ parameters:
     en_US: Duration (seconds)
     zh_Hans: 时长（秒）
   human_description:
-    en_US: Set duration (seconds); supported combinations are described by the current
-      API.
-    zh_Hans: 生成视频的时长，单位为秒。`grok-imagine-video-1.5-fast` 取值范围 1–30，`grok-imagine-video-1.5`
-      取值范围 1–15，未指定时默认 6。推荐使用 6 秒或 10 秒，这两个标准时长相对稳定；其他时长的稳定性相对较低。
-  llm_description: Set duration (seconds); supported combinations are described by
-    the current API.
+    en_US: Choose 6–30 seconds for grok-imagine-video-1.5-fast:reverse and 1–15 seconds for the other listed models. The default is 6 seconds.
+    zh_Hans: 默认时长为 6 秒。选择 `grok-imagine-video-1.5-fast:reverse` 时可设为 6–30 秒，其余列出的型号可设为 1–15 秒。
+  llm_description: Use 6–30 seconds for grok-imagine-video-1.5-fast:reverse or 1–15 seconds for the other listed models.
   default: 6
   min: 1
   max: 30

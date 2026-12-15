@@ -45,7 +45,7 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 ## 将聊天工作流迁移到 Ace Data Cloud 模型供应商
 
-新聊天工作流请添加原生 **LLM** 节点，选择 [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) 和实际需要的 Grok 模型 ID。当前市场版的预设范围有限。所需模型在工作区可选并通过验证前，沿用现有工作流。
+新建聊天工作流时，添加原生 **LLM** 节点并选择 Ace Data Cloud 模型供应商。其市场版已包含旧聊天工具提供的四个模型（`grok-3`、`grok-4`、`grok-4.5`、`grok-4.7`），可选用工作流原来的型号。[Ace Data Cloud 模型供应商](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)
 
 过渡期间保留已有的 `grok_chat_completions` 节点。LLM 节点输出文本或结构化结果，旧工具还返回完整的 `result` 和 `data`。请先复制工作流，将下游文本或 JSON 字段绑定到 LLM 结果。若原工作流读取响应元数据、传递 `response_format` 或指定调用某个工具，先验证可用的替代行为再切换。视频生成和任务查询继续使用现有工具 ID。
 

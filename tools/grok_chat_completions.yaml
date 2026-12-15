@@ -2,15 +2,13 @@ identity:
   name: grok_chat_completions
   author: acedatacloud
   label:
-    en_US: Grok Video Chat Completions
-    zh_Hans: Grok Video 对话生成
+    en_US: Grok Chat Completions (Legacy)
+    zh_Hans: Grok 对话生成（兼容已有工作流）
 description:
   human:
-    en_US: Chat Completions through the Ace Data Cloud Grok Video API.
-    zh_Hans: 通过 Ace Data Cloud Grok Video API 执行 Chat Completions。
-  llm: Chat Completions through the Ace Data Cloud Grok Video API. For asynchronous
-    results, preserve task_id and use the task retrieval tool until completion. A
-    successful submission is not completed output.
+    en_US: Runs the existing Grok chat tool for saved workflows. For new chat workflows, select Grok in the Ace Data Cloud model provider.
+    zh_Hans: 供已有工作流调用 Grok 对话接口。新建聊天工作流请在 Ace Data Cloud 模型供应商中选择 Grok。
+  llm: Run a non-streaming Grok chat completion for an existing workflow. New chat workflows use an LLM node with the Ace Data Cloud model provider.
 parameters:
 - name: n
   type: number
@@ -18,7 +16,7 @@ parameters:
   form: form
   label:
     en_US: N
-    zh_Hans: 图片数量
+    zh_Hans: 补全数量
   human_description:
     en_US: Set n for this operation.
     zh_Hans: 为每条输入消息生成多少个对话补全选项。
@@ -164,8 +162,7 @@ parameters:
     zh_Hans: max completion tokens
   human_description:
     en_US: Set max completion tokens for this operation.
-    zh_Hans: 可为一次补全生成的 token 数量上限，包括可见输出 token 和推理 token。对于较新的模型（o1/o3/o4/gpt-5 系列及其他推理模型），该参数取代
-      `max_tokens`。
+    zh_Hans: 一次补全允许使用的最大 token 数，包括可见输出和推理 token。
   llm_description: Set max completion tokens for this operation.
 - name: logprobs
   type: boolean
@@ -236,8 +233,7 @@ parameters:
     zh_Hans: reasoning effort
   human_description:
     en_US: Set reasoning effort for this operation.
-    zh_Hans: 约束推理模型（o1/o3/o4/gpt-5 系列）的推理投入程度。当前支持 `minimal`、`low`、`medium` 和 `high`。降低推理投入可带来更快的响应，并减少响应中用于推理的
-      token 数量。
+    zh_Hans: 选择所用 Grok 模型支持的推理强度。
   llm_description: Set reasoning effort for this operation.
   options:
   - value: minimal
@@ -335,8 +331,7 @@ parameters:
     zh_Hans: modalities
   human_description:
     en_US: Set modalities for this operation. Enter a JSON array or object where applicable.
-    zh_Hans: 你希望模型生成的输出类型。大多数模型默认为 `["text"]`。`gpt-4o-audio-preview` 模型还可用于生成音频。若希望模型同时生成文本和音频响应，可使用
-      `["text", "audio"]`。 数组或对象请使用 JSON 格式。
+    zh_Hans: 以 JSON 数组填写所用 Grok 模型支持的输出类型，例如 `["text"]`。
   llm_description: Set modalities for this operation. Enter a JSON array or object
     where applicable.
 - name: audio
@@ -373,8 +368,7 @@ parameters:
   human_description:
     en_US: Set web search options for this operation. Enter a JSON array or object
       where applicable.
-    zh_Hans: 网络搜索工具的选项，供带内置搜索的 GPT-4o 模型使用（`gpt-4o-search-preview`、`gpt-4o-mini-search-preview`）。
-      数组或对象请使用 JSON 格式。
+    zh_Hans: 所用 Grok 模型支持网页搜索时，以 JSON 对象填写搜索选项。
   llm_description: Set web search options for this operation. Enter a JSON array or
     object where applicable.
 - name: tools
